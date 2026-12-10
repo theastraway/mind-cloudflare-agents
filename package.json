@@ -1,0 +1,75 @@
+{
+  "name": "@astramindapp/cloudflare-agents",
+  "version": "0.1.0",
+  "description": "MIND long-term memory for the Cloudflare Agents SDK: remember, recall and context for a Durable Object agent, with retries and an outage queue in the agent's SQLite, AI SDK tools, and one-line access to the MIND remote MCP server.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf dist && tsc -p .",
+    "typecheck": "tsc -p . --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "vitest run test/unit.test.ts",
+    "test:live": "vitest run test/live.test.ts",
+    "prepublishOnly": "npm run build"
+  },
+  "keywords": [
+    "cloudflare",
+    "cloudflare-agents",
+    "agents",
+    "durable-objects",
+    "workers",
+    "mcp",
+    "ai",
+    "memory",
+    "agent-memory",
+    "long-term-memory",
+    "knowledge-graph",
+    "mind",
+    "llm"
+  ],
+  "homepage": "https://github.com/theastraway/mind-cloudflare-agents#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/theastraway/mind-cloudflare-agents.git"
+  },
+  "bugs": {
+    "url": "https://github.com/theastraway/mind-cloudflare-agents/issues"
+  },
+  "author": "Astra AI <https://m-i-n-d.ai>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "peerDependencies": {
+    "agents": ">=0.30.0",
+    "ai": "^6.0.0 || ^7.0.0",
+    "zod": "^3.25.0 || ^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "agents": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261208.1",
+    "@types/node": "^20.19.0",
+    "agents": "^0.35.1",
+    "ai": "^7.1.4",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.12",
+    "zod": "^4.6.7"
+  }
+}

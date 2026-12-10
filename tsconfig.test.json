@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "rootDir": ".",
+    "types": ["node", "@cloudflare/workers-types"],
+    "paths": { "@astramindapp/cloudflare-agents": ["./src/index.ts"] }
+  },
+  "include": ["src", "test", "examples/worker/src"]
+}

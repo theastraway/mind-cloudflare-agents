@@ -1,0 +1,12 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mind-memory-agent",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "durable_objects": {
+    "bindings": [{ "name": "MemoryAgent", "class_name": "MemoryAgent" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["MemoryAgent"] }]
+  // Secret, not a var: npx wrangler secret put MIND_API_KEY
+}
